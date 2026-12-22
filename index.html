@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevinch's Portfolio</title>
+<meta name="description" content="Sevinch — Flutter developer va Game dev. Loyihalar, ko'nikmalar va aloqa.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sevinch's Portfolio">
+<meta property="og:description" content="Flutter developer · Game dev">
+<meta property="og:url" content="https://08goldengirl13-cmd.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='black'/%3E%3Ctext x='16' y='23' font-size='20' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%2339ff6a'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --bg:#0f1020; --card:#1a1c33; --text:#eef0ff; --muted:#a7abc9; --accent:#8b7cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; line-height:1.6; }
+  nav, header, section, footer { max-width:900px; margin:0 auto; padding:24px 20px; }
+  nav { display:flex; gap:20px; justify-content:flex-end; flex-wrap:wrap; }
+  a { color:var(--accent); text-decoration:none; }
+  header { padding-top:64px; padding-bottom:64px; }
+  h1 { font-size:clamp(2.2rem,7vw,3.8rem); line-height:1.15; }
+  h2 { margin-bottom:16px; }
+  header p, .card p { color:var(--muted); }
+  .btn { display:inline-block; margin-top:24px; padding:12px 22px; border-radius:10px; background:var(--accent); color:#0f1020; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--card); border-radius:14px; padding:22px; }
+  .card span { display:block; margin-top:12px; font-size:.85rem; color:var(--accent); }
+  .skills { display:flex; flex-wrap:wrap; gap:10px; list-style:none; }
+  .skills li { background:var(--card); padding:8px 16px; border-radius:99px; }
+  footer { color:var(--muted); font-size:.85rem; }
+
+  /* har bir qism = bitta ekran */
+  html { scroll-snap-type:y mandatory; }
+  body { overflow-x:hidden; }
+  nav { position:fixed; top:0; right:0; left:0; z-index:5; background:var(--bg); padding-top:14px; padding-bottom:14px; }
+  .panel { min-height:100vh; min-height:100svh; scroll-snap-align:start; scroll-snap-stop:always; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:80px 28px 40px; }
+  .panel > * { transition:opacity .6s, transform .6s; }
+  .js .panel:not(.active) > * { opacity:.12; transform:translateY(40px) scale(.95); }
+  .panel h2 { font-size:clamp(1.8rem,5vw,2.8rem); }
+  .project .card { width:100%; padding:clamp(24px,5vw,48px); border:1px solid var(--accent); }
+  .project h3 { font-size:clamp(1.6rem,5vw,2.6rem); margin-bottom:12px; }
+  .project p { font-size:1.15rem; }
+  .num { color:var(--accent); margin-bottom:12px; }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .panel > * { transition:none; } }
+  nav { max-width:none; background:rgba(0,0,0,.6); }
+  .intro-wrap { position:relative; height:200vh; height:200svh; background:#000; }
+  .stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
+  #intro { display:block; width:100%; height:100%; }
+  .aboutme { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:70px 32px 30px; opacity:0; visibility:hidden; }
+  .aboutme h2 { font-size:clamp(2rem,6vw,3.4rem); }
+  .aboutme p { max-width:620px; font-size:1.1rem; }
+  .aboutme .role { color:#39ff6a; font-family:monospace; margin-bottom:14px; }
+  .panel.ghost { position:absolute; top:0; left:0; right:0; max-width:none; min-height:0; height:50%; padding:0; pointer-events:none; }
+  .panel.ghost.second { top:50%; }
+  .lang { display:flex; gap:4px; }
+  .lang button { background:none; border:1px solid var(--accent); color:var(--accent); border-radius:6px; padding:2px 8px; cursor:pointer; font:inherit; font-size:.8rem; }
+  .lang button.on { background:var(--accent); color:#0f1020; }
+  @media (max-width:500px) { nav { gap:14px; row-gap:8px; font-size:.9rem; } .aboutme { padding:100px 26px 20px; } .aboutme h2 { font-size:1.55rem; } .aboutme p { font-size:.95rem; line-height:1.5; } .aboutme .role { font-size:.85rem; margin-bottom:8px; } .aboutme .btn { margin-top:14px; } }
+  .aboutme .btn.open-all { background:rgba(255,255,255,.7); color:#000; border:1px solid rgba(255,255,255,.9); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); }
+  .sheet { position:fixed; inset:0; z-index:30; overflow:hidden; background:#000; transform:translateY(100%); visibility:hidden; transition:transform .6s cubic-bezier(.22,.8,.25,1), visibility 0s .6s; }
+  .sheet.open { transform:none; visibility:visible; transition:transform .6s cubic-bezier(.22,.8,.25,1); }
+  .matrix { position:absolute; inset:0; width:100%; height:100%; }
+  .sheet-in { position:absolute; inset:0; overflow-y:auto; padding:24px 20px 60px; }
+  .sheet-in > * { max-width:760px; margin-left:auto; margin-right:auto; }
+  .back { display:block; background:none; border:0; padding:4px 0; cursor:pointer; color:#fff; font-size:2rem; line-height:1; text-align:left; width:100%; }
+  .sheet h2 { font-size:clamp(2rem,6vw,3rem); margin-top:16px; margin-bottom:24px; color:#fff; }
+  .list { display:flex; flex-direction:column; gap:14px; }
+  .sheet .card { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); color:#fff; }
+  .sheet .card h3 { color:#39ff6a; font-size:1.35rem; margin-bottom:6px; }
+  .sheet .card p { color:#fff; }
+  .sheet .card span { color:#c3c7dd; font-family:monospace; }
+  .sheet .card .gh { display:inline-block; margin-top:12px; color:#39ff6a; font-weight:600; text-decoration:underline; }
+  @media (prefers-reduced-motion:reduce) { .sheet, .sheet.open { transition:none; } }
+  .panel.last { position:relative; max-width:none; background:#000; align-items:center; overflow:hidden; }
+  .panel.last > .drift, .js .panel.last:not(.active) > .drift { position:absolute; inset:0; width:100%; height:100%; opacity:1; transform:none; }
+  .panel.last > div { position:relative; width:100%; max-width:760px; }
+  .last h2 { margin-top:28px; }
+  .last .skills li, .links a { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); }
+  .links { display:flex; flex-wrap:wrap; gap:12px; }
+  .links a { color:#39ff6a; font-weight:600; padding:12px 22px; border-radius:12px; }
+  .last footer { padding:40px 0 0; margin:0; }
+</style>
+</head>
+<body>
+<nav><a href="#about">Men haqimda</a><a class="open-all" href="#all">Loyihalar</a><a href="#contact">Aloqa</a><span class="lang"><button data-l="0">UZ</button><button data-l="1">EN</button><button data-l="2">RU</button></span></nav>
+
+<div class="intro-wrap">
+  <div class="stage">
+    <canvas id="intro" role="img" aria-label="Welcome to Sevinch's portfolio"></canvas>
+    <div class="aboutme">
+      <h2>Salom, mening ismim Sevinch 👋</h2>
+      <p class="role">Flutter developer · Game dev</p>
+      <p>Farg'ona davlat texnika universiteti Telekommunikatsiya va kiberxavfsizlik fakulteti, Dasturiy injiniring yo'nalishi 2-kurs talabasiman. Game dev va Flutter/Dart dasturlash bo'yicha tajribaga egaman.</p>
+      <a class="btn open-all" href="#all">Loyihalarimni ko'rish</a>
+    </div>
+  </div>
+  <section class="panel ghost active" id="welcome"></section>
+  <section class="panel ghost second" id="about"></section>
+</div>
+<section class="panel last" id="contact">
+  <canvas class="drift" aria-hidden="true"></canvas>
+  <div>
+  <h2>Ko'nikmalar</h2>
+  <ul class="skills"><li>Flutter</li><li>Dart</li><li>REST API</li><li>React Native</li><li>Unity</li></ul>
+  <h2>Aloqa</h2>
+  <p class="links"><a href="https://github.com/08goldengirl13-cmd" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/golden_girl_13" target="_blank" rel="noopener">Telegram</a><a href="https://sevinch.itch.io/" target="_blank" rel="noopener">itch.io</a></p>
+  <footer>© 2026 Sevinch</footer>
+  </div>
+</section>
+<script>
+const panels=[...document.querySelectorAll('.panel')];
+const io=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('active',e.isIntersecting)),{threshold:0.5});
+panels.forEach(p=>io.observe(p));
+document.documentElement.classList.add('js');
+</script>
+<script>
+(()=>{
+const cv=document.getElementById('intro'), c=cv.getContext('2d');
+const box=document.querySelector('.aboutme'), second=document.getElementById('about');
+const glyphs='01<>[]{}/\\|=+*#$%&;:ABCDEF';
+const rnd=()=>glyphs[Math.random()*glyphs.length|0];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lines=['WELCOME TO',"SEVINCH'S PORTFOLIO"];
+let W,H,cell,tint,dots=[],start=null,p=0;
+const rain=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),v:0.00002+Math.random()*0.00004,ch:rnd()}));
+function build(){
+  W=cv.clientWidth; H=cv.clientHeight; const r=devicePixelRatio||1;
+  cv.width=W*r; cv.height=H*r; c.setTransform(r,0,0,r,0,0);
+  const m=document.createElement('canvas'); m.width=W; m.height=H;
+  const x=m.getContext('2d'), font=s=>'900 '+s+'px Arial, sans-serif';
+  x.font=font(100);
+  const widest=Math.max(...lines.map(t=>x.measureText(t).width));
+  const size=Math.min(W*(W<700?0.9:0.66)/widest*100, H*0.13);
+  x.font=font(size); x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#39ff6a';
+  lines.forEach((t,i)=>x.fillText(t,W/2,H/2+(i-0.5)*size*1.3));
+  tint=m; cell=Math.max(3,Math.round(size/15));
+  const d=x.getImageData(0,0,W,H).data; dots=[];
+  for(let y=cell/2|0;y<H;y+=cell) for(let px=cell/2|0;px<W;px+=cell)
+    if(d[(y*W+px)*4+3]>128){
+      const ang=Math.random()*Math.PI*2, far=(0.35+Math.random()*0.8)*Math.max(W,H);
+      dots.push({x:px,y,dx:Math.cos(ang)*far,dy:Math.sin(ang)*far,ch:rnd(),at:calm?0:Math.random()*1500});
+    }
+}
+function draw(now){
+  requestAnimationFrame(draw);
+  if(start===null) start=now;
+  const t=now-start;
+  const goal=Math.min(1,Math.max(0,scrollY/(second.offsetTop||H)));
+  p+=(goal-p)*0.14; if(Math.abs(goal-p)<0.002) p=goal;
+  // tanishtiruv belgilar sochilgandan keyin chiqadi
+  const show=Math.min(1,Math.max(0,(p-0.45)/0.45));
+  box.style.opacity=show; box.style.transform='translateY('+(1-show)*40+'px)';
+  box.style.visibility=show?'visible':'hidden';
+  c.clearRect(0,0,W,H);
+  if(scrollY>(second.offsetTop||H)+H) return;
+  c.font='bold 18px monospace'; c.textAlign='center'; c.textBaseline='middle'; c.fillStyle='#39ff6a';
+  c.globalAlpha=0.3*show;
+  for(const r of rain) c.fillText(r.ch,r.x*W,((r.y+(calm?0:t*r.v))%1)*H);
+  c.globalAlpha=1;
+  if(p>=1) return;
+  c.globalAlpha=0.28*Math.max(0,1-p*5)*Math.min(1,calm?1:t/1500);
+  c.drawImage(tint,0,0,W,H);
+  c.font='bold '+(cell*1.3)+'px monospace'; c.textAlign='center'; c.textBaseline='middle';
+  const fly=calm?0:p*p*(3-2*p);
+  c.globalAlpha=1-p;
+  for(const d of dots){
+    const ready=t>=d.at;
+    if(!calm && Math.random()<(ready?0.015:0.3)) d.ch=rnd();
+    c.fillStyle=ready?'#39ff6a':'#0d5c25';
+    c.fillText(d.ch,d.x+d.dx*fly,d.y+d.dy*fly);
+  }
+  c.globalAlpha=Math.max(0,1-p*4);
+  c.font='14px monospace'; c.fillStyle='#1f9e45'; c.fillText((window.hint||'> pastga aylantiring_'),W/2,H-32);
+  c.globalAlpha=1;
+}
+build(); requestAnimationFrame(draw);
+addEventListener('resize',build);
+// birinchi ekranda g'ildirakning bitta aylanishi ham keyingi qismga o'tkazadi
+// bitta aylantirish = bitta sahifa; inersiya keyingi sahifaga o'tkazib yubormaydi
+const stops=[...document.querySelectorAll('.panel')];
+let stepAt=-1e4, wheelAt=-1e4;
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY||document.querySelector('.sheet.open')) return;
+  e.preventDefault();
+  const now=performance.now(), quiet=now-wheelAt>220; wheelAt=now;
+  if(!quiet || now-stepAt<900) return;
+  const tops=stops.map(s=>Math.round(s.getBoundingClientRect().top+scrollY));
+  const next=e.deltaY>0 ? tops.find(t=>t>scrollY+5) : [...tops].reverse().find(t=>t<scrollY-5);
+  if(next===undefined) return;
+  stepAt=now; scrollTo({top:next,behavior:'smooth'});
+},{passive:false});
+})();
+</script>
+<div class="sheet" id="all" role="dialog" aria-modal="true">
+  <canvas class="matrix" aria-hidden="true"></canvas>
+  <div class="sheet-in">
+    <button class="back" type="button" aria-label="Orqaga">←</button>
+    <h2>Loyihalar</h2>
+    <div class="list">
+<article class="card">
+      <h3>Legal AI Uzbekistan</h3>
+      <p>Yuristlar ishini yengillashtirishga mo'ljallangan platforma. Codial Academy hakatonida 3-o'rin.</p>
+      <span>AI · Hakaton</span>
+    </article>
+<article class="card">
+      <h3>Mars Walk</h3>
+      <p>Curiosity roverining Gale krateridagi haqiqiy yo'lini takrorlaydigan NASA Space Apps loyihasi.</p>
+      <span>Flutter · NASA Space Apps</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/mars_walk" target="_blank" rel="noopener" aria-label="Mars Walk: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>Kasb tanlash testi</h3>
+      <p>6–11-sinf o'quvchilari uchun test va kasb bo'yicha tavsiyalar beruvchi ilova.</p>
+      <span>Flutter · REST API</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/smart_career-main" target="_blank" rel="noopener" aria-label="Kasb tanlash testi: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>Death Mine</h3>
+      <p>Birinchi shaxs nomidan o'ynaladigan qo'rqinchli (horror) o'yin.</p>
+      <span>Unity · WebGL</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/HorrorGame14.07" target="_blank" rel="noopener" aria-label="Death Mine: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>Knight Game</h3>
+      <p>Dushmanlar va tuzoqlar bilan 3 darajali o'yin.</p>
+      <span>Unity · C#</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/knightGame11.08" target="_blank" rel="noopener" aria-label="Knight Game: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>E-Commerce</h3>
+      <p>Savatcha, sevimlilar, buyurtma va chat sahifalariga ega onlayn do'kon ilovasi.</p>
+      <span>Flutter</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/E_commerce" target="_blank" rel="noopener" aria-label="E-Commerce: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>Codial SQL</h3>
+      <p>Kurslar, mentorlar, guruhlar va o'quvchilarni boshqarish ilovasi.</p>
+      <span>Flutter · SQL</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/codial_sql" target="_blank" rel="noopener" aria-label="Codial SQL: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>Codial App</h3>
+      <p>Kurslar, guruhlar va mentorlar ro'yxati ilovasi.</p>
+      <span>Flutter</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/CodialApp" target="_blank" rel="noopener" aria-label="Codial App: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>To-Do AI</h3>
+      <p>Server API bilan ishlaydigan vazifalar ro'yxati ilovasi.</p>
+      <span>Flutter · REST API</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/to_do_ai" target="_blank" rel="noopener" aria-label="To-Do AI: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>Notes</h3>
+      <p>Yorug' va qorong'i mavzuli qaydlar ilovasi.</p>
+      <span>Flutter · REST API</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/to_do_list" target="_blank" rel="noopener" aria-label="Notes: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>Kirim-chiqim</h3>
+      <p>Daromad, xarajat va umumiy balansni hisoblovchi ilova.</p>
+      <span>Flutter</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/Imtihon" target="_blank" rel="noopener" aria-label="Kirim-chiqim: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>Shop In</h3>
+      <p>Ro'yxatdan o'tish va mahsulotlar ro'yxatiga ega do'kon ilovasi.</p>
+      <span>Flutter</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/shop_in" target="_blank" rel="noopener" aria-label="Shop In: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>Beeline</h3>
+      <p>Beeline tariflari mavzusidagi mashq ilovasi.</p>
+      <span>Flutter</span>
+      <a class="gh" href="https://github.com/08goldengirl13-cmd/beeline" target="_blank" rel="noopener" aria-label="Beeline: GitHub">GitHub →</a>
+    </article>
+<article class="card">
+      <h3>Foydaly</h3>
+      <p>Story, like, follow, post va reels imkoniyatlariga ega mobil ilova.</p>
+      <span>React Native · REST API</span>
+    </article>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+const sheet=document.getElementById('all'), opens=[...document.querySelectorAll('.open-all')]; let last=null;
+const cv=sheet.querySelector('.matrix'), c=cv.getContext('2d');
+const glyphs='01<>[]{}/=+*#$%&;:ABCDEF', rnd=()=>glyphs[Math.random()*glyphs.length|0];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bits=Array.from({length:260},()=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0012,vy:(Math.random()-.5)*.0012,s:12+Math.random()*10,ch:rnd()}));
+function fly(){
+  const W=cv.clientWidth, H=cv.clientHeight;
+  if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; }
+  c.clearRect(0,0,W,H); c.fillStyle='#39ff6a';
+  const n=Math.min(bits.length,Math.round(W*H/3800));
+  for(let i=0;i<n;i++){
+    const b=bits[i];
+    if(!calm){ b.x=(b.x+b.vx+1)%1; b.y=(b.y+b.vy+1)%1; if(Math.random()<.01) b.ch=rnd(); }
+    c.globalAlpha=.25+(b.s-12)/25; c.font='bold '+b.s+'px monospace'; c.fillText(b.ch,b.x*W,b.y*H);
+  }
+  if(sheet.classList.contains('open') && !calm) requestAnimationFrame(fly);
+}
+function toggle(on){
+  const was=sheet.classList.contains('open');
+  sheet.classList.toggle('open',on);
+  if(on && !was) requestAnimationFrame(fly);
+  document.documentElement.style.overflow=on?'hidden':'';
+  if(on){ sheet.querySelector('.sheet-in').scrollTop=0; setTimeout(()=>sheet.querySelector('.back').focus({preventScroll:true}),100); }
+  else if(last) last.focus({preventScroll:true});
+}
+opens.forEach(o=>o.addEventListener('click',e=>{ e.preventDefault(); last=o; toggle(true); }));
+sheet.querySelector('.back').addEventListener('click',()=>toggle(false));
+addEventListener('keydown',e=>{ if(e.key==='Escape' && sheet.classList.contains('open')) toggle(false); });
+})();
+</script>
+<script>
+(()=>{
+const T=[["Curiosity roverining Gale krateridagi haqiqiy yo'lini takrorlaydigan NASA Space Apps loyihasi.", "A NASA Space Apps project that replays the Curiosity rover's real route in Gale Crater.", "Проект NASA Space Apps, повторяющий настоящий маршрут марсохода Curiosity в кратере Гейла."], ["Dushmanlar va tuzoqlar bilan 3 darajali o'yin.", "A three-level game with enemies and traps.", "Игра из трёх уровней с врагами и ловушками."], ["Savatcha, sevimlilar, buyurtma va chat sahifalariga ega onlayn do'kon ilovasi.", "An online store app with cart, wishlist, checkout and chat screens.", "Приложение интернет-магазина с корзиной, избранным, заказом и чатом."], ["Kurslar, mentorlar, guruhlar va o'quvchilarni boshqarish ilovasi.", "An app for managing courses, mentors, groups and students.", "Приложение для управления курсами, менторами, группами и учениками."], ["Kurslar, guruhlar va mentorlar ro'yxati ilovasi.", "An app listing courses, groups and mentors.", "Приложение со списками курсов, групп и менторов."], ["Server API bilan ishlaydigan vazifalar ro'yxati ilovasi.", "A to-do list app connected to a server API.", "Список задач, работающий с серверным API."], ["Yorug' va qorong'i mavzuli qaydlar ilovasi.", "A notes app with light and dark themes.", "Приложение заметок со светлой и тёмной темой."], ["Daromad, xarajat va umumiy balansni hisoblovchi ilova.", "An app that tracks income, expenses and total balance.", "Приложение для учёта доходов, расходов и общего баланса."], ["Ro'yxatdan o'tish va mahsulotlar ro'yxatiga ega do'kon ilovasi.", "A shop app with sign-up and a product list.", "Приложение магазина с регистрацией и списком товаров."], ["Beeline tariflari mavzusidagi mashq ilovasi.", "A practice app themed on Beeline tariffs.", "Учебное приложение на тему тарифов Beeline."], ["Kirim-chiqim", "Income & expenses", "Доходы и расходы"], ["Notes", "Notes", "Заметки"], ["Men haqimda", "About me", "Обо мне"], ["Loyihalar", "Projects", "Проекты"], ["Aloqa", "Contact", "Контакты"], ["← Orqaga", "← Back", "← Назад"], ["Salom, mening ismim Sevinch 👋", "Hi, my name is Sevinch 👋", "Привет, меня зовут Севинч 👋"], ["Farg'ona davlat texnika universiteti Telekommunikatsiya va kiberxavfsizlik fakulteti, Dasturiy injiniring yo'nalishi 2-kurs talabasiman. Game dev va Flutter/Dart dasturlash bo'yicha tajribaga egaman.", "I am a 2nd-year Software Engineering student at the Faculty of Telecommunications and Cybersecurity, Fergana State Technical University. I have experience in game development and Flutter/Dart programming.", "Я студентка 2 курса направления «Программная инженерия» факультета телекоммуникаций и кибербезопасности Ферганского государственного технического университета. Имею опыт в разработке игр и программировании на Flutter/Dart."], ["Loyihalarimni ko'rish", "View my projects", "Смотреть мои проекты"], ["Ko'nikmalar", "Skills", "Навыки"], ["Yuristlar ishini yengillashtirishga mo'ljallangan platforma. Codial Academy hakatonida 3-o'rin.", "A platform designed to make lawyers' work easier. 3rd place at the Codial Academy hackathon.", "Платформа, облегчающая работу юристов. 3-е место на хакатоне Codial Academy."], ["AI · Hakaton", "AI · Hackathon", "ИИ · Хакатон"], ["Story, like, follow, post va reels imkoniyatlariga ega mobil ilova.", "A mobile app with stories, likes, follows, posts and reels.", "Мобильное приложение с историями, лайками, подписками, постами и reels."], ["Kasb tanlash testi", "Career choice test", "Тест по выбору профессии"], ["6–11-sinf o'quvchilari uchun test va kasb bo'yicha tavsiyalar beruvchi ilova.", "An app with a test and career recommendations for students in grades 6–11.", "Приложение с тестом и рекомендациями по профессиям для учеников 6–11 классов."], ["Birinchi shaxs nomidan o'ynaladigan qo'rqinchli (horror) o'yin.", "A first-person horror game.", "Хоррор-игра от первого лица."], ["Loyiha 1 / 4", "Project 1 / 4", "Проект 1 / 4"], ["Loyiha 2 / 4", "Project 2 / 4", "Проект 2 / 4"], ["Loyiha 3 / 4", "Project 3 / 4", "Проект 3 / 4"], ["Loyiha 4 / 4", "Project 4 / 4", "Проект 4 / 4"]];
+const hints=['> pastga aylantiring_','> scroll down_','> листайте вниз_'];
+const nodes=[], w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(w.nextNode()){
+  const n=w.currentNode, row=T.find(r=>r[0]===n.textContent.trim());
+  if(row) nodes.push([n,row]);
+}
+const btns=[...document.querySelectorAll('.lang button')];
+function set(l){
+  nodes.forEach(([n,row])=>n.textContent=row[l]);
+  window.hint=hints[l];
+  document.documentElement.lang=['uz','en','ru'][l];
+  btns.forEach(b=>b.classList.toggle('on',+b.dataset.l===l));
+  try{ localStorage.setItem('lang',l); }catch(e){}
+}
+btns.forEach(b=>b.addEventListener('click',()=>set(+b.dataset.l)));
+let l=0; try{ l=+localStorage.getItem('lang')||0; }catch(e){}
+set([0,1,2].includes(l)?l:0);
+})();
+</script>
+<script>
+(()=>{
+const cv=document.querySelector('.drift'), c=cv.getContext('2d');
+const g='01<>[]{}/=+*#$%&;:ABCDEF', calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bits=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.001,vy:(Math.random()-.5)*.001,s:12+Math.random()*9,ch:g[Math.random()*g.length|0]}));
+let on=false;
+function draw(){
+  const W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; }
+  c.clearRect(0,0,W,H); c.fillStyle='#39ff6a';
+  for(let i=0;i<Math.min(bits.length,W*H/4500);i++){
+    const b=bits[i];
+    if(!calm){ b.x=(b.x+b.vx+1)%1; b.y=(b.y+b.vy+1)%1; }
+    c.globalAlpha=.15+(b.s-12)/35; c.font='bold '+b.s+'px monospace'; c.fillText(b.ch,b.x*W,b.y*H);
+  }
+  if(on&&!calm) requestAnimationFrame(draw);
+}
+new IntersectionObserver(e=>{ const v=e[0].isIntersecting; if(v&&!on){ on=true; requestAnimationFrame(draw); } on=v; }).observe(cv);
+})();
+</script>
+</body>
+</html>
